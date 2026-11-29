@@ -1,0 +1,13 @@
+{
+  "name": "md-morshed-casino-multiplayer",
+  "version": "4.3.0",
+  "description": "Node.js Socket.IO multiplayer game lobby with secure AI assistant and Tic Tac Toe AI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
