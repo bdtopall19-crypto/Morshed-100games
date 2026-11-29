@@ -228,5 +228,8 @@ function handValue(hand){
  for(const c of hand){ if(c.r==="A"){total+=11;aces++;} else total+=["K","Q","J"].includes(c.r)?10:(Number(c.r)||0); }
  while(total>21&&aces){total-=10;aces--;} return total;
 }
-const PORT=process.env.PORT||3000;
-server.listen(PORT,()=>console.log("MD MORSHED CASINO running on "+PORT));
+const PORT = process.env.PORT || 3000;
+
+server.listen(PORT, "0.0.0.0", () => {
+  console.log("MD MORSHED CASINO running on " + PORT);
+});
