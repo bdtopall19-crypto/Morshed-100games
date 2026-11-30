@@ -1,0 +1,33 @@
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#173b35,#080e12 65%);color:#f5f5f5;font-family:Arial,sans-serif;min-height:100vh}header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;background:#07100fe8;border-bottom:1px solid #b99746}.brand{font-weight:900;letter-spacing:1px}.brand b{color:#e8bd55}.online{font-size:11px;color:#7ff0ae}main{max-width:850px;margin:28px auto;padding:0 14px}.panel{background:#111e1d;border:1px solid #806a35;border-radius:18px;padding:22px;box-shadow:0 18px 50px #0008}h1{margin:0 0 8px;color:#f4d27c}p{color:#b8c9c2}label{display:block;margin:17px 0 7px;color:#e9d9a6}input,select{width:100%;padding:14px;border-radius:10px;border:1px solid #48625a;background:#081311;color:white;font-size:16px}button{border:0;border-radius:10px;padding:13px 18px;background:linear-gradient(120deg,#d9ad48,#f5d77c);font-weight:bold;color:#201906;cursor:pointer}#create{width:100%;margin-top:18px}.join{display:flex;gap:9px;margin-top:12px}.join button{white-space:nowrap}.message{min-height:20px;color:#ffbd8e}.hidden{display:none}.roomtop,.gamehead,.foot{display:flex;justify-content:space-between;align-items:center;gap:12px}.roomtop h2{font-size:30px;letter-spacing:5px;margin:4px 0;color:#f5d477}.roomtop small{color:#aabbb3}.secondary{background:#263b35;color:#e9f5ed;border:1px solid #587064}.players{margin:18px 0;padding:12px;background:#0b1513;border-radius:12px}.players h3{margin:0 0 10px}.player{display:inline-block;margin:4px;padding:7px 10px;border-radius:20px;background:#27453b;color:#dfffe9}.gamehead{border-bottom:1px solid #40554c;padding-bottom:12px}.gamehead h2{color:#f5d477}.gamehead span{color:#b9d2c5}.gamearea{min-height:180px;padding:20px 8px;text-align:center}.cards{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px}.card{background:#fff;color:#111;border-radius:8px;padding:14px 10px;min-width:48px;font-size:22px;box-shadow:0 4px 10px #0005}.red{color:#d22}.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px}.actions button{min-width:110px}.result{font-size:40px;letter-spacing:8px;margin:20px}.board{display:grid;grid-template-columns:repeat(8,1fr);max-width:440px;margin:auto;border:3px solid #a78a4c}.sq{aspect-ratio:1;display:grid;place-items:center;font-size:clamp(20px,5vw,36px);cursor:pointer;color:#111}.light{background:#e6d8b8}.dark{background:#62806d}.sq.selected{outline:4px solid #e9b943;outline-offset:-4px}.history{color:#cbd8d1}.foot{margin-top:18px;border-top:1px solid #40554c;padding-top:15px}footer{text-align:center;padding:25px;color:#80968b;font-size:12px}@media(max-width:520px){header{padding:14px}.online{font-size:9px}.panel{padding:16px}.roomtop h2{font-size:24px}.join{flex-direction:column}.foot{flex-wrap:wrap}.gamehead{align-items:flex-start;flex-direction:column}}
+.panel-inner{margin-top:18px;padding:14px;background:#0b1513;border-radius:12px}.chatlog{height:120px;overflow:auto;text-align:left;background:#07100f;padding:8px;border-radius:8px}.chatlog p{margin:6px 0;font-size:13px}.chatrow{display:flex;gap:8px;margin-top:8px}.chatrow input{min-width:0}.ttt{display:grid;grid-template-columns:repeat(3,minmax(65px,100px));gap:8px;justify-content:center;margin:12px auto}.tttcell{height:80px;font-size:36px;background:#e9d7a7;color:#14211c;border:2px solid #b99746}.tttcell:disabled{opacity:1;cursor:default}
+.wallet{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0 18px;padding:13px 15px;border:1px solid #8c743c;border-radius:13px;background:linear-gradient(110deg,#182e26,#302715)}.wallet span{color:#f1d98e;font-weight:bold}.wallet strong{font-size:24px;color:#ffdf78}.wallet small{color:#b6c7bc;font-size:11px}#gameSearch{margin-bottom:8px}select option{background:#10201b;color:white}button:active{transform:scale(.98)}
+
+
+/* V4.1 polish: premium black & gold, readable cards and touch-friendly mobile layout */
+:root{color-scheme:dark;--gold:#e8bd55;--gold2:#ffe6a0;--panel:#111815;--line:#806a35}
+body{background:radial-gradient(ellipse at 50% -15%,#5b4218 0%,#17251e 30%,#070b0a 72%);background-attachment:fixed}
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:rgba(5,10,9,.92);box-shadow:0 8px 28px #0006}
+.brand{font-size:clamp(16px,3vw,22px)}
+main{max-width:980px;margin:34px auto 48px}
+.panel{background:linear-gradient(145deg,rgba(24,35,29,.98),rgba(10,15,13,.98));border:1px solid rgba(232,189,85,.58);box-shadow:0 22px 70px #0009,inset 0 1px #ffffff0b}
+h1,h2,h3{letter-spacing:.2px}
+input,select{outline:none;transition:border-color .18s,box-shadow .18s}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e8bd5526}
+button{min-height:44px;box-shadow:0 5px 16px #0003;transition:filter .18s,transform .18s,box-shadow .18s}
+button:hover{filter:brightness(1.08);box-shadow:0 7px 20px #0005}
+button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.wallet{box-shadow:inset 0 1px #ffffff12,0 8px 24px #0003}
+.players,.panel-inner{border:1px solid #ffffff12}
+.player{border:1px solid #6f986f55}
+.gamearea{border-radius:14px;background:radial-gradient(ellipse at center,#ffffff08,transparent 72%);margin-top:12px}
+.cards{align-items:center}
+.card{min-width:54px;border:1px solid #d7c79f;box-shadow:0 8px 20px #0005}
+.tttcell{min-height:80px;border-radius:12px;box-shadow:0 5px 14px #0004}
+.chatlog{border:1px solid #ffffff12}
+.chatrow input{flex:1}
+.message{font-weight:600}
+footer{line-height:1.7}
+@media(max-width:600px){main{margin:16px auto 28px;padding:0 10px}.panel{padding:15px;border-radius:15px}header{gap:8px;flex-wrap:wrap}.online{font-size:9px;letter-spacing:.2px}.wallet{align-items:flex-start}.wallet strong{font-size:22px}.gamehead h2{font-size:20px}.actions button{flex:1 1 125px}.chatrow{flex-wrap:wrap}.chatrow button{width:100%}.foot button{flex:1}.board{width:100%}.sq{font-size:clamp(17px,6vw,32px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.ai-note{font-size:.9rem;opacity:.85;margin:.25rem 0 .7rem}.chat label{display:block;margin:.4rem 0}.chat select{width:100%;margin-bottom:.65rem;padding:.7rem;border-radius:10px;background:#171717;color:#fff;border:1px solid #6d5521}
