@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MD MORSHED CASINO</title><link rel="stylesheet" href="/style.css?v=4.2.1"></head>
+<body><header><div class="brand">♛ MD MORSHED <b>CASINO</b></div><span class="online">● ONLINE MULTIPLAYER</span></header>
+<main>
+<section id="lobby" class="panel">
+<div class="wallet"><span>🪙 Demo Wallet</span><strong id="lobbyCoins">10,000</strong><small>শুধুই ভার্চুয়াল কয়েন</small></div>
+<h1>Multiplayer Game Lobby</h1><p>Room তৈরি করুন অথবা বন্ধুর Room Code দিয়ে যোগ দিন।</p>
+<label>আপনার নাম</label><input id="name" maxlength="18" placeholder="Player name" value="Player">
+<label>গেম খুঁজুন</label><input id="gameSearch" placeholder="গেমের নাম লিখুন...">
+<label>গেম নির্বাচন করুন (১০০টি Mini Game + ৭টি Table Game)</label><select id="game"></select>
+<button id="create">Create Room</button>
+<div class="join"><input id="roomCode" maxlength="5" placeholder="ROOM CODE"><button id="join">Join Room</button></div>
+<p id="message" class="message"></p>
+</section>
+<section id="table" class="panel hidden">
+<div class="roomtop"><div><small>ROOM CODE</small><h2 id="code"></h2></div><button class="secondary" id="copy">Copy Code</button></div>
+<div class="wallet"><span>🪙 আপনার Demo Coins</span><strong id="tableCoins">10,000</strong><small>রিয়েল টাকা নয় • কোনো cash-out নেই</small></div>
+<div class="players"><h3>Players</h3><div id="playerList"></div></div>
+<div class="gamehead"><h2 id="gameTitle"></h2><span id="status"></span></div>
+<div id="gameArea" class="gamearea"></div>
+<div class="actions" id="actions"></div>
+<div class="chat panel-inner"><h3>💬 Room Chat & AI Assistant</h3><p class="ai-note">AI-কে প্রশ্ন করতে <b>/ai</b> লিখে মেসেজ পাঠান।</p><label for="aiDifficulty">Tic Tac Toe AI Difficulty</label><select id="aiDifficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select><div id="chatLog" class="chatlog"><p>AI: স্বাগতম! গেমের নিয়ম জানতে প্রশ্ন করুন।</p></div><div class="chatrow"><input id="chatInput" maxlength="240" placeholder="/ai গেমের নিয়ম বুঝিয়ে দাও অথবা বন্ধুকে মেসেজ..."><button id="sendChat">Send</button></div></div>
+<div class="foot"><button class="secondary" id="back">Leave Room</button><button class="secondary" id="reset">Reset Game</button></div>
+</section>
+</main><footer>MD MORSHED CASINO • V4.3 AI • Free Play Demo • No real-money betting</footer>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js?v=4.2.1"></script></body></html>
