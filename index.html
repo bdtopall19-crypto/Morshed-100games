@@ -1,27 +1,80 @@
 <!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MD MORSHED CASINO</title><link rel="stylesheet" href="/style.css?v=4.2.1"></head>
-<body><header><div class="brand">♛ MD MORSHED <b>CASINO</b></div><span class="online">● ONLINE MULTIPLAYER</span></header>
-<main>
-<section id="lobby" class="panel">
-<div class="wallet"><span>🪙 Demo Wallet</span><strong id="lobbyCoins">10,000</strong><small>শুধুই ভার্চুয়াল কয়েন</small></div>
-<h1>Multiplayer Game Lobby</h1><p>Room তৈরি করুন অথবা বন্ধুর Room Code দিয়ে যোগ দিন।</p>
-<label>আপনার নাম</label><input id="name" maxlength="18" placeholder="Player name" value="Player">
-<label>গেম খুঁজুন</label><input id="gameSearch" placeholder="গেমের নাম লিখুন...">
-<label>গেম নির্বাচন করুন (১০০টি Mini Game + ৭টি Table Game)</label><select id="game"></select>
-<button id="create">Create Room</button>
-<div class="join"><input id="roomCode" maxlength="5" placeholder="ROOM CODE"><button id="join">Join Room</button></div>
-<p id="message" class="message"></p>
-</section>
-<section id="table" class="panel hidden">
-<div class="roomtop"><div><small>ROOM CODE</small><h2 id="code"></h2></div><button class="secondary" id="copy">Copy Code</button></div>
-<div class="wallet"><span>🪙 আপনার Demo Coins</span><strong id="tableCoins">10,000</strong><small>রিয়েল টাকা নয় • কোনো cash-out নেই</small></div>
-<div class="players"><h3>Players</h3><div id="playerList"></div></div>
-<div class="gamehead"><h2 id="gameTitle"></h2><span id="status"></span></div>
-<div id="gameArea" class="gamearea"></div>
-<div class="actions" id="actions"></div>
-<div class="chat panel-inner"><h3>💬 Room Chat & AI Assistant</h3><p class="ai-note">AI-কে প্রশ্ন করতে <b>/ai</b> লিখে মেসেজ পাঠান।</p><label for="aiDifficulty">Tic Tac Toe AI Difficulty</label><select id="aiDifficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select><div id="chatLog" class="chatlog"><p>AI: স্বাগতম! গেমের নিয়ম জানতে প্রশ্ন করুন।</p></div><div class="chatrow"><input id="chatInput" maxlength="240" placeholder="/ai গেমের নিয়ম বুঝিয়ে দাও অথবা বন্ধুকে মেসেজ..."><button id="sendChat">Send</button></div></div>
-<div class="foot"><button class="secondary" id="back">Leave Room</button><button class="secondary" id="reset">Reset Game</button></div>
-</section>
-</main><footer>MD MORSHED CASINO • V4.3 AI • Free Play Demo • No real-money betting</footer>
-<script src="/socket.io/socket.io.js"></script><script src="/app.js?v=4.2.1"></script></body></html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>মোরশেদ পরানপুর GAMES</title>
+<style>
+:root{--bg:#090d1b;--panel:#121a30;--panel2:#17223d;--line:#263657;--txt:#f4f7ff;--muted:#9eacc8;--gold:#ffd166;--blue:#5da9ff;--green:#42d392;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#15264a 0,#090d1b 58%);color:var(--txt);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0b1224ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 4vw;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:900;color:var(--gold);font-size:19px}.wrap{max-width:1120px;margin:auto;padding:22px 16px 60px}
+nav{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#1b2947;color:var(--txt);border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}.btn.primary{background:linear-gradient(120deg,#e5a92c,#ffe29a);color:#1b1b1b;border:0}.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{padding:28px;border:1px solid #34476c;border-radius:20px;background:linear-gradient(120deg,#172b50dd,#15172ddd);box-shadow:0 18px 50px #0005}.hero h1{font-size:clamp(26px,5vw,42px);margin:0 0 8px}.hero p{color:var(--muted);margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat,.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}.stat b{display:block;font-size:22px;color:var(--gold)}.stat span{color:var(--muted);font-size:13px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 12px}.section-head h2{margin:0;font-size:22px}.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.game{background:linear-gradient(150deg,#172440,#10182c);border:1px solid var(--line);border-radius:15px;padding:14px;min-height:150px;display:flex;flex-direction:column;gap:8px}.game .emoji{font-size:28px}.game h3{margin:0;font-size:16px}.game small{color:var(--muted)}.game .btn{margin-top:auto}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0b1325;color:white;font:inherit}
+.hidden{display:none!important}.muted{color:var(--muted)}.notice{padding:11px 13px;border-radius:10px;background:#152746;border:1px solid #29466f;color:#cfe2ff;margin:10px 0}.error{color:#ff9a9a}.success{color:#83efbd}.pill{display:inline-block;padding:4px 9px;border-radius:30px;background:#27395d;color:#cfe2ff;font-size:12px}
+footer{text-align:center;color:var(--muted);padding:28px 10px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}.scroll{overflow:auto}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:1fr 1fr}.hero{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="brand">🎮 মোরশেদ পরানপুর GAMES</div><nav>
+<button class="btn" onclick="showSection('games')">গেম</button>
+<button class="btn" onclick="showSection('wallet')">Coin / পেমেন্ট</button>
+<button class="btn" onclick="showSection('account')">অ্যাকাউন্ট</button>
+<button class="btn" onclick="showSection('admin')">Admin</button>
+</nav></header>
+<main class="wrap">
+<section class="hero"><h1>খেলুন, Coin সংগ্রহ নয়—Coin দিয়ে গেম আনলক করুন!</h1><p>প্রতি গেমের মূল্য ১ Coin। Nagad পেমেন্ট Admin যাচাই করার পর Coin যোগ হবে।</p></section>
+<div class="stats"><div class="stat"><b id="coinBalance">—</b><span>আপনার Coin</span></div><div class="stat"><b id="gameCount">১০০</b><span>গেম ক্যাটালগ</span></div><div class="stat"><b>৳১ = ১</b><span>Coin মূল্য</span></div></div>
+<section id="gamesSection"><div class="section-head"><h2>🎯 গেম লাইব্রেরি</h2><input id="search" style="max-width:240px" placeholder="গেম খুঁজুন..." oninput="renderGames()"></div><div id="gamesGrid" class="games"></div></section>
+<section id="walletSection" class="hidden"><div class="section-head"><h2>💳 Nagad দিয়ে Coin কিনুন</h2></div><div class="grid2">
+<div class="panel"><h3>পেমেন্ট নির্দেশনা</h3><div class="notice">Nagad নম্বর: <strong>01950512523</strong><br>আপনার পছন্দের পরিমাণ পাঠিয়ে Transaction ID দিন। Admin যাচাই না করা পর্যন্ত Coin যোগ হবে না।</div><label>কত টাকা পাঠিয়েছেন?</label><input id="amount" type="number" min="1" value="100"><label>যে নম্বর থেকে পাঠিয়েছেন</label><input id="sender" placeholder="01XXXXXXXXX"><label>Nagad Transaction ID</label><input id="trx" placeholder="যেমন: 8H2K..."><button class="btn primary" style="margin-top:14px" onclick="submitPayment()">পেমেন্ট রিকোয়েস্ট জমা দিন</button><div id="paymentMsg"></div></div>
+<div class="panel"><h3>আমার পেমেন্ট</h3><button class="btn" onclick="loadMyPayments()">রিফ্রেশ</button><div id="myPayments" class="muted">লগইন করলে পেমেন্টের অবস্থা দেখা যাবে।</div></div></div></section>
+<section id="accountSection" class="hidden"><div class="section-head"><h2>👤 অ্যাকাউন্ট</h2></div><div class="grid2">
+<div class="panel"><h3>Login</h3><label>Email</label><input id="loginEmail" type="email"><label>Password</label><input id="loginPass" type="password"><button class="btn primary" style="margin-top:12px" onclick="login()">Login</button></div>
+<div class="panel"><h3>নতুন অ্যাকাউন্ট খুলুন</h3><label>Email</label><input id="signupEmail" type="email"><label>Password (কমপক্ষে ৬ অক্ষর)</label><input id="signupPass" type="password"><button class="btn primary" style="margin-top:12px" onclick="signup()">Signup</button></div></div><div class="panel" style="margin-top:14px"><div id="accountStatus" class="muted">লগইন করা নেই।</div><button class="btn" onclick="logout()">Logout</button></div></section>
+<section id="adminSection" class="hidden"><div class="section-head"><h2>🛡️ Admin Payment Review</h2><button class="btn" onclick="loadAdminPayments()">রিফ্রেশ</button></div><div class="notice">Admin হিসেবে Supabase-এ আপনার Email যুক্ত থাকতে হবে। প্রতিটি Transaction Nagad অ্যাপে যাচাই করে তারপর Approve করবেন।</div><div id="adminPayments" class="panel muted">Admin হিসেবে লগইন করুন।</div></section>
+<footer>মোরশেদ পরানপুর GAMES · Manual Nagad verification · Coin withdraw নেই</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* SETUP: Replace these two values with your Supabase Project URL and anon/public key.
+   Never put a service_role or secret key in this browser file. */
+const SUPABASE_URL = "https://oppcjtlqkcnwudzbpqpg.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9wcGNqdGxxa2Nud3VkemJwcXBnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNjA0NjYsImV4cCI6MjExMTYzNjQ2Nn0.7pXeJMqDz50ak_h7vrmr2F_5EukCu9pwMux740tIxqo";
+const sb = (SUPABASE_URL.startsWith("https://") && !SUPABASE_ANON_KEY.startsWith("PASTE_"))
+ ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+let currentUser=null, games=[];
+const fallbackGames = [
+"টিক ট্যাক টো","স্নেক","মেমোরি ম্যাচ","রক পেপার সিজার্স","নাম্বার গেস","কুইজ চ্যালেঞ্জ","ম্যাথ মাস্টার","কালার ম্যাচ","ওয়ার্ড স্ক্র্যাম্বল","হ্যাঙ্গম্যান",
+"ব্রিক ব্রেকার","পং","ফ্ল্যাপি বল","মেজ রানার","মাইন সুইপার","সুডোকু","2048","চেস","চেকার্স","ডটস অ্যান্ড বক্সেস",
+"কার্ড ম্যাচ","সাইমন সেজ","রিঅ্যাকশন টেস্ট","স্পিড ট্যাপ","টাইপিং রেস","বাবল শুটার","ব্লক পাজল","জিগস পাজল","প্যাটার্ন লক","লাইট আউট",
+"স্পেস শুটার","এলিয়েন ইনভেডার","ক্যানন শট","টার্গেট হিট","ডাক হান্ট","রকেট ডজ","স্টার কালেক্টর","প্ল্যাটফর্ম জাম্প","এন্ডলেস রানার","কার রেসার",
+"বাইক রেসার","পার্কিং মাস্টার","ট্রাফিক ডজ","বল ব্যালান্স","বাস্কেট শট","পেনাল্টি কিক","ফ্রি কিক","ক্রিকেট ব্যাট","টেবিল টেনিস","মিনি গলফ",
+"ফিশ ক্যাচ","বার্ড ফ্লাইট","বানি জাম্প","ক্যাট রান","ফ্রুট স্লাইস","ক্যান্ডি ম্যাচ","কুকি ক্লিকার","ফার্ম ম্যাচ","ফিশ ট্যাংক","গার্ডেন সাজাও",
+"টাওয়ার বিল্ডার","ব্রিজ বিল্ডার","বক্স পুশ","সোকোবান","টাইল ম্যাচ","মাহজং","পাইপ কানেক্ট","লাইন ড্র","পাথ ফাইন্ডার","রঙিন বল",
+"ব্ল্যাকজ্যাক ডেমো","পেয়ার কার্ড","ডাইস রোল","স্পিন হুইল","লাকি নাম্বার","ট্রিভিয়া","জেনারেল নলেজ","বাংলা বানান","ইংরেজি শব্দ","জিওগ্রাফি কুইজ",
+"মিউজিক মেমোরি","নোট ম্যাচ","রিদম ট্যাপ","ড্রাম প্যাড","পিকচার কুইজ","লোগো কুইজ","ফ্ল্যাগ কুইজ","ফুড কুইজ","স্পোর্টস কুইজ","সায়েন্স কুইজ",
+"ইমোজি পাজল","শেপ ম্যাচ","ফাইন্ড দ্য ডিফারেন্স","হিডেন অবজেক্ট","লজিক পাজল","রিডল মাস্টার","ম্যাচস্টিক পাজল","কয়েন ক্যাচ","ট্রেজার হান্ট","ফাইনাল চ্যালেঞ্জ"
+];
+function msg(id,text,cls=''){const el=document.getElementById(id);if(el)el.innerHTML=`<p class="${cls}">${escapeHtml(text)}</p>`}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showSection(s){['games','wallet','account','admin'].forEach(x=>document.getElementById(x+'Section').classList.toggle('hidden',x!==s));if(s==='wallet')loadMyPayments();if(s==='admin')loadAdminPayments()}
+function renderGames(){const q=(document.getElementById('search')?.value||'').toLowerCase();const list=games.length?games:fallbackGames.map((title,i)=>({id:null,title,slug:'game-'+(i+1),price_coins:1,is_active:true}));document.getElementById('gameCount').textContent=list.length;document.getElementById('gamesGrid').innerHTML=list.filter(g=>g.is_active!==false && g.title.toLowerCase().includes(q)).map((g,i)=>`<article class="game"><div class="emoji">${['🎮','🧩','🚀','🏁','🎯','🃏'][i%6]}</div><h3>${escapeHtml(g.title)}</h3><small>${Number(g.price_coins||1)} Coin · ${escapeHtml(g.slug||'')}</small><button class="btn primary" onclick="buyGame('${g.id||''}','${escapeHtml(g.title).replace(/'/g,'&#39;')}')">আনলক করুন</button></article>`).join('')}
+async function refresh(){if(!sb)return;const {data:{session}}=await sb.auth.getSession();currentUser=session?.user||null;document.getElementById('accountStatus').textContent=currentUser?'লগইন: '+currentUser.email:'লগইন করা নেই।';if(currentUser){const {data}=await sb.from('profiles').select('coin_balance').eq('id',currentUser.id).maybeSingle();document.getElementById('coinBalance').textContent=data?.coin_balance??0}else document.getElementById('coinBalance').textContent='—';const {data}=await sb.from('games').select('id,title,slug,price_coins,is_active').eq('is_active',true).order('title');if(data?.length)games=data;renderGames()}
+async function signup(){if(!sb)return alert('প্রথমে Supabase URL ও anon key বসান।');const email=document.getElementById('signupEmail').value.trim(),password=document.getElementById('signupPass').value;if(password.length<6)return alert('Password কমপক্ষে ৬ অক্ষরের হতে হবে।');const {error}=await sb.auth.signUp({email,password});alert(error?error.message:'Signup হয়েছে। Email confirmation চালু থাকলে ইমেইল যাচাই করুন।');await refresh()}
+async function login(){if(!sb)return alert('প্রথমে Supabase URL ও anon key বসান।');const {error}=await sb.auth.signInWithPassword({email:document.getElementById('loginEmail').value.trim(),password:document.getElementById('loginPass').value});if(error)alert(error.message);await refresh()}
+async function logout(){if(sb)await sb.auth.signOut();await refresh()}
+async function submitPayment(){if(!sb||!currentUser)return alert('আগে Login করুন।');const amount=Number(document.getElementById('amount').value),sender=document.getElementById('sender').value.trim(),trx=document.getElementById('trx').value.trim();if(!Number.isInteger(amount)||amount<1||!sender||!trx)return msg('paymentMsg','সঠিক টাকা, প্রেরকের নম্বর ও Transaction ID দিন।','error');const {error}=await sb.from('nagad_payments').insert({user_id:currentUser.id,amount_bdt:amount,coins_requested:amount,sender_number:sender,trx_id:trx,status:'pending'});msg('paymentMsg',error?error.message:'পেমেন্ট রিকোয়েস্ট জমা হয়েছে। Admin যাচাই করবেন।',error?'error':'success');if(!error){document.getElementById('trx').value='';loadMyPayments()}}
+async function loadMyPayments(){if(!sb||!currentUser){document.getElementById('myPayments').textContent='পেমেন্ট দেখতে Login করুন।';return}const {data,error}=await sb.from('nagad_payments').select('amount_bdt,trx_id,status,created_at,admin_note').eq('user_id',currentUser.id).order('created_at',{ascending:false});if(error){document.getElementById('myPayments').textContent=error.message;return}document.getElementById('myPayments').innerHTML=(data||[]).map(p=>`<div class="notice">৳${p.amount_bdt} · ${escapeHtml(p.trx_id)} · <b>${escapeHtml(p.status)}</b>${p.admin_note?' · '+escapeHtml(p.admin_note):''}</div>`).join('')||'এখনো কোনো পেমেন্ট নেই।'}
+async function loadAdminPayments(){if(!sb||!currentUser){document.getElementById('adminPayments').textContent='আগে Admin অ্যাকাউন্টে Login করুন।';return}const {data,error}=await sb.from('nagad_payments').select('*').order('created_at',{ascending:false}).limit(100);if(error){document.getElementById('adminPayments').textContent=error.message;return}document.getElementById('adminPayments').innerHTML=(data||[]).map(p=>`<div class="notice"><b>৳${p.amount_bdt} / ${p.coins_requested} Coin</b><br>প্রেরক: ${escapeHtml(p.sender_number)} · TRX: ${escapeHtml(p.trx_id)}<br>অবস্থা: ${escapeHtml(p.status)} · User: ${escapeHtml(p.user_id)}<br>${p.status==='pending'?`<button class="btn primary" onclick="reviewPayment('${p.id}',true)">Approve</button> <button class="btn" onclick="reviewPayment('${p.id}',false)">Reject</button>`:''}</div>`).join('')||'কোনো পেমেন্ট রিকোয়েস্ট নেই।'}
+async function reviewPayment(id,approve){if(!confirm(approve?'Nagad লেনদেন যাচাই করেছেন? Approve করবেন?':'এই পেমেন্ট Reject করবেন?'))return;const note=prompt('Admin note (ঐচ্ছিক):')||null;const {data,error}=await sb.rpc('admin_review_nagad_payment',{p_payment_id:id,p_approve:approve,p_note:note});alert(error?error.message:data);await loadAdminPayments();await refresh()}
+async function buyGame(id,title){if(!currentUser)return alert('গেম আনলক করতে আগে Login করুন।');if(!id)return alert('এই গেমের Database ID এখনো যুক্ত হয়নি। Supabase-এ গেম ক্যাটালগ সিঙ্ক করুন।');if(!confirm(title+' আনলক করতে ১ Coin ব্যবহার করবেন?'))return;const {data,error}=await sb.rpc('purchase_game',{p_game_id:id});alert(error?error.message:(data||'গেম কেনা হয়েছে।'));await refresh()}
+if(sb){sb.auth.onAuthStateChange(()=>setTimeout(refresh,0));refresh()}else{renderGames();document.getElementById('accountStatus').textContent='Supabase সেটআপ বাকি।'}
+</script>
+</body></html>
