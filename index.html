@@ -74,7 +74,25 @@ async function submitPayment(){if(!sb||!currentUser)return alert('আগে Logi
 async function loadMyPayments(){if(!sb||!currentUser){document.getElementById('myPayments').textContent='পেমেন্ট দেখতে Login করুন।';return}const {data,error}=await sb.from('nagad_payments').select('amount_bdt,trx_id,status,created_at,admin_note').eq('user_id',currentUser.id).order('created_at',{ascending:false});if(error){document.getElementById('myPayments').textContent=error.message;return}document.getElementById('myPayments').innerHTML=(data||[]).map(p=>`<div class="notice">৳${p.amount_bdt} · ${escapeHtml(p.trx_id)} · <b>${escapeHtml(p.status)}</b>${p.admin_note?' · '+escapeHtml(p.admin_note):''}</div>`).join('')||'এখনো কোনো পেমেন্ট নেই।'}
 async function loadAdminPayments(){if(!sb||!currentUser){document.getElementById('adminPayments').textContent='আগে Admin অ্যাকাউন্টে Login করুন।';return}const {data,error}=await sb.from('nagad_payments').select('*').order('created_at',{ascending:false}).limit(100);if(error){document.getElementById('adminPayments').textContent=error.message;return}document.getElementById('adminPayments').innerHTML=(data||[]).map(p=>`<div class="notice"><b>৳${p.amount_bdt} / ${p.coins_requested} Coin</b><br>প্রেরক: ${escapeHtml(p.sender_number)} · TRX: ${escapeHtml(p.trx_id)}<br>অবস্থা: ${escapeHtml(p.status)} · User: ${escapeHtml(p.user_id)}<br>${p.status==='pending'?`<button class="btn primary" onclick="reviewPayment('${p.id}',true)">Approve</button> <button class="btn" onclick="reviewPayment('${p.id}',false)">Reject</button>`:''}</div>`).join('')||'কোনো পেমেন্ট রিকোয়েস্ট নেই।'}
 async function reviewPayment(id,approve){if(!confirm(approve?'Nagad লেনদেন যাচাই করেছেন? Approve করবেন?':'এই পেমেন্ট Reject করবেন?'))return;const note=prompt('Admin note (ঐচ্ছিক):')||null;const {data,error}=await sb.rpc('admin_review_nagad_payment',{p_payment_id:id,p_approve:approve,p_note:note});alert(error?error.message:data);await loadAdminPayments();await refresh()}
-async function buyGame(id,title){if(!currentUser)return alert('গেম আনলক করতে আগে Login করুন।');if(!id)return alert('এই গেমের Database ID এখনো যুক্ত হয়নি। Supabase-এ গেম ক্যাটালগ সিঙ্ক করুন।');if(!confirm(title+' আনলক করতে ১ Coin ব্যবহার করবেন?'))return;const {data,error}=await sb.rpc('purchase_game',{p_game_id:id});alert(error?error.message:(data||'গেম কেনা হয়েছে।'));await refresh()}
+async function buyGame(id,title){
+  if(!currentUser)return alert('গেম আনলক করতে আগে Login করুন।');
+  if(!id)return alert('এই গেমের Database ID এখনো যুক্ত হয়নি।');
+  if(!confirm(title+' আনলক করতে ১ Coin ব্যবহার করবেন?'))return;
+
+  const {data,error}=await sb.rpc('purchase_game',{p_game_id:id});
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  alert(data||'গেম আনলক হয়েছে।');
+  await refresh();
+
+  if(String(title).trim()==='Game 001'){
+    window.location.href='game-001-3d-racing.html';
+  }
+}}
 if(sb){sb.auth.onAuthStateChange(()=>setTimeout(refresh,0));refresh()}else{renderGames();document.getElementById('accountStatus').textContent='Supabase সেটআপ বাকি।'}
 </script>
 </body></html>
