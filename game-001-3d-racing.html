@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>মোরশেদ পরানপুর GAMES — Game 001 3D Racing</title>
+<style>
+:root{--gold:#f5c451;--bg:#080a10;--panel:#151923}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:system-ui,Arial;color:#fff;touch-action:none}
+#game{position:fixed;inset:0}canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none}
+.top{display:flex;justify-content:space-between;gap:8px;padding:12px}
+.pill{background:#090d16d9;border:1px solid #c99d3a88;border-radius:12px;padding:8px 12px;font-weight:800;font-size:13px;box-shadow:0 4px 20px #0008}
+.gold{color:var(--gold)}
+#message{position:absolute;top:20%;left:50%;transform:translateX(-50%);text-align:center;width:min(92%,440px);background:#090d16ed;border:1px solid #d5a83d;border-radius:18px;padding:20px;pointer-events:auto;box-shadow:0 12px 40px #000b}
+h1{font-size:clamp(22px,6vw,34px);margin:0 0 8px;color:var(--gold)}p{color:#d5d9e2;font-size:14px;line-height:1.5}
+button{border:1px solid #f4ca60;background:linear-gradient(135deg,#f7d779,#b98220);color:#17120a;font-weight:900;border-radius:12px;padding:12px 18px;font-size:15px}
+#controls{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 14px;pointer-events:auto}
+.pad{display:flex;gap:10px}.ctrl{width:66px;height:62px;border-radius:16px;background:#0b101bcc;border:1px solid #f4ca60;color:#fff;font-size:24px;touch-action:none}
+.ctrl.small{width:60px;height:56px;font-size:13px}.ctrl:active{background:#b98220}
+#garage{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+#garage button{font-size:12px;padding:8px 10px}
+#hint{position:absolute;bottom:94px;left:50%;transform:translateX(-50%);font-size:11px;color:#e4d5ad;text-shadow:0 2px 4px #000;white-space:nowrap}
+@media(min-width:800px){#controls{max-width:850px;margin:auto;left:0;right:0}.ctrl{width:76px;height:68px}}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="hud">
+ <div class="top">
+  <div class="pill">🏁 GAME 001 <span class="gold">3D RACING</span></div>
+  <div style="display:flex;gap:7px"><div class="pill">SCORE <span id="score" class="gold">0</span></div><div class="pill">COINS <span id="coins" class="gold">0</span></div><div class="pill"><span id="speed" class="gold">0</span> km/h</div></div>
+ </div>
+ <div id="message">
+  <h1>3D CAR RACING</h1>
+  <p>মোরশেদ পরানপুর GAMES<br>সিটি হাইওয়েতে গাড়ি চালাও, কয়েন সংগ্রহ করো এবং অন্য গাড়িকে এড়িয়ে চলো।</p>
+  <div id="garage">
+   <button data-car="0">GOLD GT</button><button data-car="1">RED SPORT</button><button data-car="2">BLUE X</button><button data-car="3">WHITE R</button><button data-car="4">GREEN Z</button>
+  </div>
+  <button id="start">গেম শুরু করো</button>
+ </div>
+ <div id="hint">◀ ▶ চালাও · BOOST গতি বাড়ায় · BRAKE গতি কমায়</div>
+ <div id="controls">
+  <div class="pad"><button class="ctrl" id="left">◀</button><button class="ctrl" id="right">▶</button></div>
+  <div class="pad"><button class="ctrl small" id="brake">BRAKE</button><button class="ctrl small" id="boost">BOOST</button></div>
+ </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+(()=>{
+const mount=document.getElementById('game');
+if(!window.THREE){document.getElementById('message').innerHTML='<h1>3D Engine লোড হয়নি</h1><p>ইন্টারনেট সংযোগ চালু করে পেজটি আবার খুলুন।</p>';return;}
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x91b9d0);scene.fog=new THREE.Fog(0x91b9d0,35,145);
+const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,220);camera.position.set(0,6.2,11);camera.lookAt(0,1,-7);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;mount.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xddeeff,0x35402f,2));
+const sun=new THREE.DirectionalLight(0xffedc5,2.8);sun.position.set(-8,18,9);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const mat=(c,rough=.65,metal=0)=>new THREE.MeshStandardMaterial({color:c,roughness:rough,metalness:metal});
+const roadMat=mat(0x252a32,.95),lineMat=mat(0xf4f0df),goldMat=mat(0xe5b33e,.35,.65),dark=mat(0x10141c,.45,.25);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,220),mat(0x53624b));floor.rotation.x=-Math.PI/2;floor.position.set(0,-.13,-70);floor.receiveShadow=true;scene.add(floor);
+const road=new THREE.Mesh(new THREE.PlaneGeometry(12,220),roadMat);road.rotation.x=-Math.PI/2;road.position.set(0,0,-70);road.receiveShadow=true;scene.add(road);
+for(let x of [-6.1,6.1]){let edge=new THREE.Mesh(new THREE.BoxGeometry(.16,.08,220),goldMat);edge.position.set(x,.04,-70);scene.add(edge)}
+const dashes=[];for(let z=18;z>-170;z-=8){for(let x of [-2,2]){let m=new THREE.Mesh(new THREE.BoxGeometry(.12,.025,3.3),lineMat);m.position.set(x,.025,z);scene.add(m);dashes.push(m)}}
+const buildings=[];const bMats=[0x586b7c,0x777b83,0x485563,0x8a7c69,0x4b6470].map(c=>mat(c));
+function building(x,z){let h=5+Math.random()*17,w=2.2+Math.random()*3;let b=new THREE.Mesh(new THREE.BoxGeometry(w,h,3+Math.random()*3),bMats[Math.floor(Math.random()*bMats.length)]);b.position.set(x,h/2-.1,z);b.castShadow=true;b.receiveShadow=true;scene.add(b);buildings.push(b);
+let rows=Math.floor(h/2);for(let y=1;y<rows;y+=2){let win=new THREE.Mesh(new THREE.BoxGeometry(.09,.55,w*.65),mat(0xf4d58b,.3,.2));win.position.set(x+w/2+.01,y,z);scene.add(win);}}
+for(let z=10;z>-175;z-=12){building(-10-Math.random()*3,z);building(10+Math.random()*3,z-5)}
+const wheelGeo=new THREE.CylinderGeometry(.36,.36,.22,16),wheelMat=mat(0x101114,.9),rimMat=mat(0xb5bac2,.3,.8);
+function makeCar(color=0xd9a62e){
+ let g=new THREE.Group(),body=new THREE.Mesh(new THREE.BoxGeometry(1.65,.48,3.1),mat(color,.28,.65));body.position.y=.75;body.castShadow=true;g.add(body);
+ let hood=new THREE.Mesh(new THREE.BoxGeometry(1.52,.16,.9),mat(color,.25,.65));hood.position.set(0,1.03,-.85);g.add(hood);
+ let cabin=new THREE.Mesh(new THREE.BoxGeometry(1.25,.58,1.45),mat(0x172b3b,.18,.35));cabin.position.set(0,1.22,.25);cabin.castShadow=true;g.add(cabin);
+ let roof=new THREE.Mesh(new THREE.BoxGeometry(1.18,.1,.9),mat(color,.25,.55));roof.position.set(0,1.53,.25);g.add(roof);
+ for(let x of [-.84,.84])for(let z of [-.98,1]){let wh=new THREE.Mesh(wheelGeo,wheelMat);wh.rotation.z=Math.PI/2;wh.position.set(x,.43,z);g.add(wh);let rim=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.23,12),rimMat);rim.rotation.z=Math.PI/2;rim.position.copy(wh.position);g.add(rim)}
+ let lampMat=new THREE.MeshStandardMaterial({color:0xfff2c2,emissive:0xffd66b,emissiveIntensity:1.2});
+ for(let x of [-.53,.53]){let l=new THREE.Mesh(new THREE.BoxGeometry(.32,.13,.06),lampMat);l.position.set(x,.82,-1.57);g.add(l)}
+ return g;
+}
+const colors=[0xe3ad32,0xd93835,0x2478d0,0xe4e8ed,0x248c59];let selected=0,player=makeCar(colors[0]);player.position.set(0,0,4);scene.add(player);
+const traffic=[],coins3=[];function spawnTraffic(){let lane=[-4,0,4][Math.floor(Math.random()*3)],c=makeCar([0xc7352d,0x2876c8,0xeeeeee,0x333b49][Math.floor(Math.random()*4)]);c.scale.setScalar(.92);c.position.set(lane,0,-95-Math.random()*55);scene.add(c);traffic.push(c)}
+function spawnCoin(){let m=new THREE.Mesh(new THREE.TorusGeometry(.48,.13,10,22),goldMat);m.rotation.y=Math.PI/2;m.position.set([-4,0,4][Math.floor(Math.random()*3)],1.15,-90-Math.random()*80);scene.add(m);coins3.push(m)}
+let running=false,score=0,coins=0,speed=48,laneX=0,boost=false,braking=false,last=0,trafficTimer=0,coinTimer=0;
+const $=id=>document.getElementById(id);function hud(){$('score').textContent=Math.floor(score);$('coins').textContent=coins;$('speed').textContent=Math.round(speed)}
+function reset(){score=0;coins=0;speed=48;laneX=0;player.position.x=0;traffic.forEach(o=>scene.remove(o));coins3.forEach(o=>scene.remove(o));traffic.length=0;coins3.length=0;hud()}
+function start(){reset();running=true;$('message').style.display='none';last=performance.now()}
+$('start').onclick=start;
+document.querySelectorAll('[data-car]').forEach(b=>b.onclick=()=>{selected=+b.dataset.car;scene.remove(player);player=makeCar(colors[selected]);player.position.set(0,0,4);scene.add(player);document.querySelectorAll('[data-car]').forEach(x=>x.style.outline='');b.style.outline='2px solid white'});
+function hold(id,fn){let e=$(id);e.addEventListener('pointerdown',ev=>{ev.preventDefault();fn(true)});['pointerup','pointercancel','pointerleave'].forEach(n=>e.addEventListener(n,()=>fn(false)))}
+hold('left',v=>{if(v)laneX=Math.max(-4,laneX-4)});hold('right',v=>{if(v)laneX=Math.min(4,laneX+4)});hold('boost',v=>boost=v);hold('brake',v=>braking=v);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')laneX=Math.max(-4,laneX-4);if(e.key==='ArrowRight'||e.key==='d')laneX=Math.min(4,laneX+4);if(e.key==='ArrowUp'||e.key===' ')boost=true;if(e.key==='ArrowDown')braking=true});
+addEventListener('keyup',e=>{if(e.key==='ArrowUp'||e.key===' ')boost=false;if(e.key==='ArrowDown')braking=false});
+function end(){running=false;$('message').style.display='block';$('message').innerHTML=`<h1>RACE OVER</h1><p>তোমার স্কোর: <b class="gold">${Math.floor(score)}</b><br>সংগ্রহ করা কয়েন: <b class="gold">${coins}</b></p><button id="again">আবার খেলো</button>`;$('again').onclick=()=>{$('message').innerHTML='<h1>3D CAR RACING</h1><p>প্রস্তুত? আবার রেস শুরু করো!</p><button id="start2">গেম শুরু করো</button>';$('start2').onclick=start}}
+function animate(t){requestAnimationFrame(animate);let dt=Math.min((t-last)/1000,.04);last=t;
+ if(running){let target=boost?105:braking?27:58;speed+= (target-speed)*dt*1.8;let v=speed/58;score+=dt*speed*.45;
+ player.position.x+=(laneX-player.position.x)*dt*8;player.rotation.z=(laneX-player.position.x)*-.045;
+ dashes.forEach(o=>{o.position.z+=speed*dt*.7;if(o.position.z>18)o.position.z-=188});
+ buildings.forEach(o=>{o.position.z+=speed*dt*.7;if(o.position.z>20)o.position.z-=188});
+ trafficTimer+=dt;coinTimer+=dt;if(trafficTimer>1.35){spawnTraffic();trafficTimer=0}if(coinTimer>1.8){spawnCoin();coinTimer=0}
+ traffic.forEach((o,i)=>{o.position.z+=speed*dt*.68;if(o.position.z>13){scene.remove(o);traffic.splice(i,1)}if(Math.abs(o.position.z-player.position.z)<2.4&&Math.abs(o.position.x-player.position.x)<1.35)end()});
+ coins3.forEach((o,i)=>{o.position.z+=speed*dt*.68;o.rotation.z+=dt*2.2;if(o.position.z>13){scene.remove(o);coins3.splice(i,1)}else if(Math.abs(o.position.z-player.position.z)<1.7&&Math.abs(o.position.x-player.position.x)<1.5){coins++;scene.remove(o);coins3.splice(i,1)}});
+ camera.position.x+=(player.position.x*.22-camera.position.x)*dt*2;camera.position.y=6.2+Math.sin(t*.001)*.05;camera.lookAt(player.position.x*.25,1,-7);hud();
+ }else{camera.lookAt(0,1,-7)}
+ renderer.render(scene,camera)}
+requestAnimationFrame(animate);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))});
+})();
+</script>
+</body></html>
