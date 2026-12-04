@@ -1,98 +1,140 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>মোরশেদ পরানপুর GAMES</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080d16">
+<title>পরানপুর — 3D Car Racing</title>
 <style>
-:root{--bg:#090d1b;--panel:#121a30;--panel2:#17223d;--line:#263657;--txt:#f4f7ff;--muted:#9eacc8;--gold:#ffd166;--blue:#5da9ff;--green:#42d392;--red:#ff7777}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#15264a 0,#090d1b 58%);color:var(--txt);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
-header{position:sticky;top:0;z-index:5;background:#0b1224ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 4vw;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-weight:900;color:var(--gold);font-size:19px}.wrap{max-width:1120px;margin:auto;padding:22px 16px 60px}
-nav{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#1b2947;color:var(--txt);border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}.btn.primary{background:linear-gradient(120deg,#e5a92c,#ffe29a);color:#1b1b1b;border:0}.btn:disabled{opacity:.45;cursor:not-allowed}
-.hero{padding:28px;border:1px solid #34476c;border-radius:20px;background:linear-gradient(120deg,#172b50dd,#15172ddd);box-shadow:0 18px 50px #0005}.hero h1{font-size:clamp(26px,5vw,42px);margin:0 0 8px}.hero p{color:var(--muted);margin:0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat,.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}.stat b{display:block;font-size:22px;color:var(--gold)}.stat span{color:var(--muted);font-size:13px}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 12px}.section-head h2{margin:0;font-size:22px}.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
-.game{background:linear-gradient(150deg,#172440,#10182c);border:1px solid var(--line);border-radius:15px;padding:14px;min-height:150px;display:flex;flex-direction:column;gap:8px}.game .emoji{font-size:28px}.game h3{margin:0;font-size:16px}.game small{color:var(--muted)}.game .btn{margin-top:auto}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0b1325;color:white;font:inherit}
-.hidden{display:none!important}.muted{color:var(--muted)}.notice{padding:11px 13px;border-radius:10px;background:#152746;border:1px solid #29466f;color:#cfe2ff;margin:10px 0}.error{color:#ff9a9a}.success{color:#83efbd}.pill{display:inline-block;padding:4px 9px;border-radius:30px;background:#27395d;color:#cfe2ff;font-size:12px}
-footer{text-align:center;color:var(--muted);padding:28px 10px;font-size:12px}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}.scroll{overflow:auto}
-@media(max-width:600px){header{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:1fr 1fr}.hero{padding:20px}}
+:root{--gold:#f5c451;--panel:#101a2a;--line:#53647a}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d16;color:#fff;font-family:system-ui,"Noto Sans Bengali",sans-serif;touch-action:none}
+#game{position:fixed;inset:0}canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none}
+.top{display:flex;justify-content:space-between;gap:7px;padding:10px;flex-wrap:wrap}
+.pill{background:#07101dcc;border:1px solid #ffffff35;border-radius:12px;padding:8px 11px;font-size:12px;font-weight:800}
+.gold{color:var(--gold)}
+#panel{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(92vw,440px);max-height:84vh;overflow:auto;pointer-events:auto;background:#091321f2;border:1px solid #d7ad4e;border-radius:18px;padding:18px;box-shadow:0 18px 60px #000b}
+h1{margin:0 0 7px;color:var(--gold);font-size:27px}p{color:#c6d1df;font-size:13px;line-height:1.5}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+button{border:1px solid #b88b35;background:linear-gradient(135deg,#ffe08a,#b98220);color:#17120a;font-weight:900;border-radius:11px;padding:11px 12px;font-size:14px}
+button.secondary{background:#1b2a40;color:#fff;border-color:#64758c}
+button:disabled{opacity:.4}
+#controls{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 12px;pointer-events:auto}
+.pad{display:flex;gap:8px}.ctrl{width:65px;height:60px;border-radius:15px;background:#07101dcc;color:white;border:1px solid #f5c451;font-size:23px;touch-action:none}
+.ctrl.small{width:65px;font-size:12px}.ctrl:active{background:#a97720}
+#hint{position:absolute;bottom:86px;left:50%;transform:translateX(-50%);font-size:11px;white-space:nowrap;text-shadow:0 2px 4px #000}
+#panel .row{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #ffffff20;padding:9px 0;font-size:13px}
+#panel .row button{padding:8px 10px;font-size:12px}
+#panel .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+#panel .tabs button{flex:1;min-width:90px}
+.hidden{display:none!important}
+@media(min-width:800px){#controls{max-width:900px;margin:auto}.ctrl{width:76px;height:68px}}
 </style>
 </head>
 <body>
-<header><div class="brand">🎮 মোরশেদ পরানপুর GAMES</div><nav>
-<button class="btn" onclick="showSection('games')">গেম</button>
-<button class="btn" onclick="showSection('wallet')">Coin / পেমেন্ট</button>
-<button class="btn" onclick="showSection('account')">অ্যাকাউন্ট</button>
-<button class="btn" onclick="showSection('admin')">Admin</button>
-</nav></header>
-<main class="wrap">
-<section class="hero"><h1>খেলুন, Coin সংগ্রহ নয়—Coin দিয়ে গেম আনলক করুন!</h1><p>প্রতি গেমের মূল্য ১ Coin। Nagad পেমেন্ট Admin যাচাই করার পর Coin যোগ হবে।</p></section>
-<div class="stats"><div class="stat"><b id="coinBalance">—</b><span>আপনার Coin</span></div><div class="stat"><b id="gameCount">১০০</b><span>গেম ক্যাটালগ</span></div><div class="stat"><b>৳১ = ১</b><span>Coin মূল্য</span></div></div>
-<section id="gamesSection"><div class="section-head"><h2>🎯 গেম লাইব্রেরি</h2><input id="search" style="max-width:240px" placeholder="গেম খুঁজুন..." oninput="renderGames()"></div><div id="gamesGrid" class="games"></div></section>
-<section id="walletSection" class="hidden"><div class="section-head"><h2>💳 Nagad দিয়ে Coin কিনুন</h2></div><div class="grid2">
-<div class="panel"><h3>পেমেন্ট নির্দেশনা</h3><div class="notice">Nagad নম্বর: <strong>01950512523</strong><br>আপনার পছন্দের পরিমাণ পাঠিয়ে Transaction ID দিন। Admin যাচাই না করা পর্যন্ত Coin যোগ হবে না।</div><label>কত টাকা পাঠিয়েছেন?</label><input id="amount" type="number" min="1" value="100"><label>যে নম্বর থেকে পাঠিয়েছেন</label><input id="sender" placeholder="01XXXXXXXXX"><label>Nagad Transaction ID</label><input id="trx" placeholder="যেমন: 8H2K..."><button class="btn primary" style="margin-top:14px" onclick="submitPayment()">পেমেন্ট রিকোয়েস্ট জমা দিন</button><div id="paymentMsg"></div></div>
-<div class="panel"><h3>আমার পেমেন্ট</h3><button class="btn" onclick="loadMyPayments()">রিফ্রেশ</button><div id="myPayments" class="muted">লগইন করলে পেমেন্টের অবস্থা দেখা যাবে।</div></div></div></section>
-<section id="accountSection" class="hidden"><div class="section-head"><h2>👤 অ্যাকাউন্ট</h2></div><div class="grid2">
-<div class="panel"><h3>Login</h3><label>Email</label><input id="loginEmail" type="email"><label>Password</label><input id="loginPass" type="password"><button class="btn primary" style="margin-top:12px" onclick="login()">Login</button></div>
-<div class="panel"><h3>নতুন অ্যাকাউন্ট খুলুন</h3><label>Email</label><input id="signupEmail" type="email"><label>Password (কমপক্ষে ৬ অক্ষর)</label><input id="signupPass" type="password"><button class="btn primary" style="margin-top:12px" onclick="signup()">Signup</button></div></div><div class="panel" style="margin-top:14px"><div id="accountStatus" class="muted">লগইন করা নেই।</div><button class="btn" onclick="logout()">Logout</button></div></section>
-<section id="adminSection" class="hidden"><div class="section-head"><h2>🛡️ Admin Payment Review</h2><button class="btn" onclick="loadAdminPayments()">রিফ্রেশ</button></div><div class="notice">Admin হিসেবে Supabase-এ আপনার Email যুক্ত থাকতে হবে। প্রতিটি Transaction Nagad অ্যাপে যাচাই করে তারপর Approve করবেন।</div><div id="adminPayments" class="panel muted">Admin হিসেবে লগইন করুন।</div></section>
-<footer>মোরশেদ পরানপুর GAMES · Manual Nagad verification · Coin withdraw নেই</footer>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div id="game"></div>
+<div id="hud">
+ <div class="top">
+  <div class="pill">🏁 PORANPUR <span class="gold">3D RACING</span></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+   <div class="pill">স্কোর <span id="score" class="gold">0</span></div>
+   <div class="pill">গতি <span id="speed" class="gold">0</span> km/h</div>
+   <div class="pill">ভার্চুয়াল টাকা ৳<span id="money" class="gold">500</span></div>
+  </div>
+ </div>
+ <div id="panel">
+  <h1>পরানপুর রেসিং</h1>
+  <p>নিজের গাড়ি বেছে নিন, ট্র্যাক নির্বাচন করুন, তারপর রেস শুরু করুন। রেসে কয়েন সংগ্রহ করে নতুন গাড়ি ও ট্র্যাক আনলক করুন।</p>
+  <div class="tabs">
+   <button id="tabCars">গাড়ি</button><button class="secondary" id="tabTracks">ট্র্যাক</button><button class="secondary" id="tabSettings">কন্ট্রোল</button>
+  </div>
+  <div id="panelContent"></div>
+  <div class="actions">
+   <button id="start">রেস শুরু</button>
+   <button class="secondary" id="resume" disabled>চালিয়ে যান</button>
+  </div>
+  <p id="status">কন্ট্রোল: ◀ ▶ দিয়ে স্টিয়ারিং, BOOST গতি বাড়ায়, BRAKE গতি কমায়।</p>
+ </div>
+ <div id="hint">◀ ▶ স্টিয়ারিং · BOOST · BRAKE · CAM ক্যামেরা বদল</div>
+ <div id="controls">
+  <div class="pad"><button class="ctrl" id="left">◀</button><button class="ctrl" id="right">▶</button></div>
+  <div class="pad"><button class="ctrl small" id="cam">CAM</button><button class="ctrl small" id="brake">BRAKE</button><button class="ctrl small" id="boost">BOOST</button></div>
+ </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
-/* SETUP: Replace these two values with your Supabase Project URL and anon/public key.
-   Never put a service_role or secret key in this browser file. */
-const SUPABASE_URL = "https://oppcjtlqkcnwudzbpqpg.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9wcGNqdGxxa2Nud3VkemJwcXBnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNjA0NjYsImV4cCI6MjExMTYzNjQ2Nn0.7pXeJMqDz50ak_h7vrmr2F_5EukCu9pwMux740tIxqo";
-const sb = (SUPABASE_URL.startsWith("https://") && !SUPABASE_ANON_KEY.startsWith("PASTE_"))
- ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
-let currentUser=null, games=[];
-const fallbackGames = [
-"টিক ট্যাক টো","স্নেক","মেমোরি ম্যাচ","রক পেপার সিজার্স","নাম্বার গেস","কুইজ চ্যালেঞ্জ","ম্যাথ মাস্টার","কালার ম্যাচ","ওয়ার্ড স্ক্র্যাম্বল","হ্যাঙ্গম্যান",
-"ব্রিক ব্রেকার","পং","ফ্ল্যাপি বল","মেজ রানার","মাইন সুইপার","সুডোকু","2048","চেস","চেকার্স","ডটস অ্যান্ড বক্সেস",
-"কার্ড ম্যাচ","সাইমন সেজ","রিঅ্যাকশন টেস্ট","স্পিড ট্যাপ","টাইপিং রেস","বাবল শুটার","ব্লক পাজল","জিগস পাজল","প্যাটার্ন লক","লাইট আউট",
-"স্পেস শুটার","এলিয়েন ইনভেডার","ক্যানন শট","টার্গেট হিট","ডাক হান্ট","রকেট ডজ","স্টার কালেক্টর","প্ল্যাটফর্ম জাম্প","এন্ডলেস রানার","কার রেসার",
-"বাইক রেসার","পার্কিং মাস্টার","ট্রাফিক ডজ","বল ব্যালান্স","বাস্কেট শট","পেনাল্টি কিক","ফ্রি কিক","ক্রিকেট ব্যাট","টেবিল টেনিস","মিনি গলফ",
-"ফিশ ক্যাচ","বার্ড ফ্লাইট","বানি জাম্প","ক্যাট রান","ফ্রুট স্লাইস","ক্যান্ডি ম্যাচ","কুকি ক্লিকার","ফার্ম ম্যাচ","ফিশ ট্যাংক","গার্ডেন সাজাও",
-"টাওয়ার বিল্ডার","ব্রিজ বিল্ডার","বক্স পুশ","সোকোবান","টাইল ম্যাচ","মাহজং","পাইপ কানেক্ট","লাইন ড্র","পাথ ফাইন্ডার","রঙিন বল",
-"ব্ল্যাকজ্যাক ডেমো","পেয়ার কার্ড","ডাইস রোল","স্পিন হুইল","লাকি নাম্বার","ট্রিভিয়া","জেনারেল নলেজ","বাংলা বানান","ইংরেজি শব্দ","জিওগ্রাফি কুইজ",
-"মিউজিক মেমোরি","নোট ম্যাচ","রিদম ট্যাপ","ড্রাম প্যাড","পিকচার কুইজ","লোগো কুইজ","ফ্ল্যাগ কুইজ","ফুড কুইজ","স্পোর্টস কুইজ","সায়েন্স কুইজ",
-"ইমোজি পাজল","শেপ ম্যাচ","ফাইন্ড দ্য ডিফারেন্স","হিডেন অবজেক্ট","লজিক পাজল","রিডল মাস্টার","ম্যাচস্টিক পাজল","কয়েন ক্যাচ","ট্রেজার হান্ট","ফাইনাল চ্যালেঞ্জ"
-];
-function msg(id,text,cls=''){const el=document.getElementById(id);if(el)el.innerHTML=`<p class="${cls}">${escapeHtml(text)}</p>`}
-function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function showSection(s){['games','wallet','account','admin'].forEach(x=>document.getElementById(x+'Section').classList.toggle('hidden',x!==s));if(s==='wallet')loadMyPayments();if(s==='admin')loadAdminPayments()}
-function renderGames(){const q=(document.getElementById('search')?.value||'').toLowerCase();const list=games.length?games:fallbackGames.map((title,i)=>({id:null,title,slug:'game-'+(i+1),price_coins:1,is_active:true}));document.getElementById('gameCount').textContent=list.length;document.getElementById('gamesGrid').innerHTML=list.filter(g=>g.is_active!==false && g.title.toLowerCase().includes(q)).map((g,i)=>`<article class="game"><div class="emoji">${['🎮','🧩','🚀','🏁','🎯','🃏'][i%6]}</div><h3>${escapeHtml(g.title)}</h3><small>${Number(g.price_coins||1)} Coin · ${escapeHtml(g.slug||'')}</small><button class="btn primary" onclick="buyGame('${g.id||''}','${escapeHtml(g.title).replace(/'/g,'&#39;')}')">আনলক করুন</button></article>`).join('')}
-async function refresh(){if(!sb)return;const {data:{session}}=await sb.auth.getSession();currentUser=session?.user||null;document.getElementById('accountStatus').textContent=currentUser?'লগইন: '+currentUser.email:'লগইন করা নেই।';if(currentUser){const {data}=await sb.from('profiles').select('coin_balance').eq('id',currentUser.id).maybeSingle();document.getElementById('coinBalance').textContent=data?.coin_balance??0}else document.getElementById('coinBalance').textContent='—';const {data}=await sb.from('games').select('id,title,slug,price_coins,is_active').eq('is_active',true).order('title');if(data?.length)games=data;renderGames()}
-async function signup(){if(!sb)return alert('প্রথমে Supabase URL ও anon key বসান।');const email=document.getElementById('signupEmail').value.trim(),password=document.getElementById('signupPass').value;if(password.length<6)return alert('Password কমপক্ষে ৬ অক্ষরের হতে হবে।');const {error}=await sb.auth.signUp({email,password});alert(error?error.message:'Signup হয়েছে। Email confirmation চালু থাকলে ইমেইল যাচাই করুন।');await refresh()}
-async function login(){if(!sb)return alert('প্রথমে Supabase URL ও anon key বসান।');const {error}=await sb.auth.signInWithPassword({email:document.getElementById('loginEmail').value.trim(),password:document.getElementById('loginPass').value});if(error)alert(error.message);await refresh()}
-async function logout(){if(sb)await sb.auth.signOut();await refresh()}
-async function submitPayment(){if(!sb||!currentUser)return alert('আগে Login করুন।');const amount=Number(document.getElementById('amount').value),sender=document.getElementById('sender').value.trim(),trx=document.getElementById('trx').value.trim();if(!Number.isInteger(amount)||amount<1||!sender||!trx)return msg('paymentMsg','সঠিক টাকা, প্রেরকের নম্বর ও Transaction ID দিন।','error');const {error}=await sb.from('nagad_payments').insert({user_id:currentUser.id,amount_bdt:amount,coins_requested:amount,sender_number:sender,trx_id:trx,status:'pending'});msg('paymentMsg',error?error.message:'পেমেন্ট রিকোয়েস্ট জমা হয়েছে। Admin যাচাই করবেন।',error?'error':'success');if(!error){document.getElementById('trx').value='';loadMyPayments()}}
-async function loadMyPayments(){if(!sb||!currentUser){document.getElementById('myPayments').textContent='পেমেন্ট দেখতে Login করুন।';return}const {data,error}=await sb.from('nagad_payments').select('amount_bdt,trx_id,status,created_at,admin_note').eq('user_id',currentUser.id).order('created_at',{ascending:false});if(error){document.getElementById('myPayments').textContent=error.message;return}document.getElementById('myPayments').innerHTML=(data||[]).map(p=>`<div class="notice">৳${p.amount_bdt} · ${escapeHtml(p.trx_id)} · <b>${escapeHtml(p.status)}</b>${p.admin_note?' · '+escapeHtml(p.admin_note):''}</div>`).join('')||'এখনো কোনো পেমেন্ট নেই।'}
-async function loadAdminPayments(){if(!sb||!currentUser){document.getElementById('adminPayments').textContent='আগে Admin অ্যাকাউন্টে Login করুন।';return}const {data,error}=await sb.from('nagad_payments').select('*').order('created_at',{ascending:false}).limit(100);if(error){document.getElementById('adminPayments').textContent=error.message;return}document.getElementById('adminPayments').innerHTML=(data||[]).map(p=>`<div class="notice"><b>৳${p.amount_bdt} / ${p.coins_requested} Coin</b><br>প্রেরক: ${escapeHtml(p.sender_number)} · TRX: ${escapeHtml(p.trx_id)}<br>অবস্থা: ${escapeHtml(p.status)} · User: ${escapeHtml(p.user_id)}<br>${p.status==='pending'?`<button class="btn primary" onclick="reviewPayment('${p.id}',true)">Approve</button> <button class="btn" onclick="reviewPayment('${p.id}',false)">Reject</button>`:''}</div>`).join('')||'কোনো পেমেন্ট রিকোয়েস্ট নেই।'}
-async function reviewPayment(id,approve){if(!confirm(approve?'Nagad লেনদেন যাচাই করেছেন? Approve করবেন?':'এই পেমেন্ট Reject করবেন?'))return;const note=prompt('Admin note (ঐচ্ছিক):')||null;const {data,error}=await sb.rpc('admin_review_nagad_payment',{p_payment_id:id,p_approve:approve,p_note:note});alert(error?error.message:data);await loadAdminPayments();await refresh()}
-async function buyGame(id,title){
-  if(!currentUser)return alert('গেম আনলক করতে আগে Login করুন।');
-  if(!id)return alert('এই গেমের Database ID এখনো যুক্ত হয়নি।');
-  if(!confirm(title+' আনলক করতে ১ Coin ব্যবহার করবেন?'))return;
-
-  const {data,error}=await sb.rpc('purchase_game',{p_game_id:id});
-
-  if(error){
-    alert(error.message);
-    return;
-  }
-
-  alert(data||'গেম আনলক হয়েছে।');
-  await refresh();
-
-  if(String(title).trim()==='Game 001'){
-    window.location.href='game-001-3d-racing.html';
-  }
-}}
-if(sb){sb.auth.onAuthStateChange(()=>setTimeout(refresh,0));refresh()}else{renderGames();document.getElementById('accountStatus').textContent='Supabase সেটআপ বাকি।'}
+(()=>{
+const $=id=>document.getElementById(id), panel=$('panel'), content=$('panelContent');
+if(!window.THREE){$('status').textContent='3D ইঞ্জিন লোড হয়নি। ইন্টারনেট চালু করে আবার খুলুন।';return}
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x91b9d0);scene.fog=new THREE.Fog(0x91b9d0,35,170);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,260);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;$('game').appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xe7f4ff,0x39452f,2.1));
+const sun=new THREE.DirectionalLight(0xffedc7,2.4);sun.position.set(-9,20,8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const mat=(c,r=.6,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const roadMat=mat(0x252a32,.95),white=mat(0xf4f0df),gold=mat(0xe5b33e,.35,.6);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(240,260),mat(0x52644b));ground.rotation.x=-Math.PI/2;ground.position.set(0,-.15,-90);scene.add(ground);
+const road=new THREE.Mesh(new THREE.PlaneGeometry(14,260),roadMat);road.rotation.x=-Math.PI/2;road.position.set(0,0,-90);road.receiveShadow=true;scene.add(road);
+for(const x of [-7,7]){const e=new THREE.Mesh(new THREE.BoxGeometry(.18,.08,260),gold);e.position.set(x,.04,-90);scene.add(e)}
+const dashes=[];for(let z=22;z>-220;z-=9)for(const x of [-2.3,2.3]){const d=new THREE.Mesh(new THREE.BoxGeometry(.13,.025,3.8),white);d.position.set(x,.025,z);scene.add(d);dashes.push(d)}
+const buildings=[],buildingMats=[0x586b7c,0x777b83,0x485563,0x8a7c69,0x4b6470].map(c=>mat(c));
+function building(x,z){let h=6+Math.random()*20,w=2.5+Math.random()*3;let b=new THREE.Mesh(new THREE.BoxGeometry(w,h,3+Math.random()*3),buildingMats[Math.floor(Math.random()*buildingMats.length)]);b.position.set(x,h/2-.1,z);b.castShadow=true;scene.add(b);buildings.push(b)}
+for(let z=12;z>-220;z-=13){building(-11-Math.random()*3,z);building(11+Math.random()*3,z-5)}
+const carColors=[0xe3ad32,0xd93835,0x2478d0,0xe4e8ed,0x248c59,0x8d54c8];
+const carNames=['GOLD GT','RED SPORT','BLUE X','WHITE R','GREEN Z','PURPLE RS'];
+const carPrices=[0,350,500,650,800,1100],trackNames=['সিটি হাইওয়ে','মাউন্টেন পাস','কোস্টাল রোড'],trackPrices=[0,600,900];
+let money=Number(localStorage.getItem('poranpur_money')||500),ownedCars=JSON.parse(localStorage.getItem('poranpur_cars')||'[0]'),ownedTracks=JSON.parse(localStorage.getItem('poranpur_tracks')||'[0]');
+let selectedCar=ownedCars[0]||0,selectedTrack=0,mode='cars',running=false,score=0,speed=0,lane=0,boost=false,braking=false,camMode=0,last=0,spawnT=0,coinT=0;
+function save(){localStorage.setItem('poranpur_money',money);localStorage.setItem('poranpur_cars',JSON.stringify(ownedCars));localStorage.setItem('poranpur_tracks',JSON.stringify(ownedTracks));hud()}
+function hud(){$('money').textContent=money;$('score').textContent=Math.floor(score);$('speed').textContent=Math.round(speed)}
+const wheelGeo=new THREE.CylinderGeometry(.36,.36,.22,16);
+function makeCar(color){
+ let g=new THREE.Group(),body=new THREE.Mesh(new THREE.BoxGeometry(1.75,.48,3.25),mat(color,.25,.65));body.position.y=.78;body.castShadow=true;g.add(body);
+ let hood=new THREE.Mesh(new THREE.BoxGeometry(1.6,.15,.95),mat(color,.25,.65));hood.position.set(0,1.05,-.9);g.add(hood);
+ let cabin=new THREE.Mesh(new THREE.BoxGeometry(1.28,.6,1.5),mat(0x172b3b,.17,.35));cabin.position.set(0,1.27,.22);g.add(cabin);
+ let roof=new THREE.Mesh(new THREE.BoxGeometry(1.18,.1,.88),mat(color,.25,.55));roof.position.set(0,1.59,.22);g.add(roof);
+ for(let x of [-.9,.9])for(let z of [-1.03,1.05]){let w=new THREE.Mesh(wheelGeo,mat(0x101114));w.rotation.z=Math.PI/2;w.position.set(x,.43,z);g.add(w)}
+ for(let x of [-.55,.55]){let l=new THREE.Mesh(new THREE.BoxGeometry(.34,.13,.06),new THREE.MeshStandardMaterial({color:0xfff1c0,emissive:0xffd66b,emissiveIntensity:1.1}));l.position.set(x,.84,-1.65);g.add(l)}
+ return g;
+}
+let player=makeCar(carColors[selectedCar]);player.position.set(0,0,5);scene.add(player);
+const traffic=[],coins=[];
+function spawnTraffic(){let c=makeCar([0xc7352d,0x2876c8,0xeeeeee,0x303a4b][Math.floor(Math.random()*4)]);c.scale.setScalar(.9);c.position.set([-4.6,0,4.6][Math.floor(Math.random()*3)],0,-105-Math.random()*45);scene.add(c);traffic.push(c)}
+function spawnCoin(){let c=new THREE.Mesh(new THREE.TorusGeometry(.48,.13,10,22),gold);c.position.set([-4.6,0,4.6][Math.floor(Math.random()*3)],1.25,-95-Math.random()*70);scene.add(c);coins.push(c)}
+function renderPanel(){
+ if(mode==='cars')content.innerHTML=carNames.map((n,i)=>`<div class="row"><span>${n} · ${carPrices[i]?'৳'+carPrices[i]:'ফ্রি'}</span><button data-car="${i}">${ownedCars.includes(i)?(selectedCar===i?'নির্বাচিত':'নির্বাচন'):'কিনুন'}</button></div>`).join('');
+ if(mode==='tracks')content.innerHTML=trackNames.map((n,i)=>`<div class="row"><span>${n} · ${trackPrices[i]?'৳'+trackPrices[i]:'ফ্রি'}</span><button data-track="${i}">${ownedTracks.includes(i)?(selectedTrack===i?'নির্বাচিত':'নির্বাচন'):'কিনুন'}</button></div>`).join('');
+ if(mode==='settings')content.innerHTML='<p>মোবাইলে নিচের ◀ ▶ বোতাম ধরে গাড়ি ঘোরান। BOOST ধরে রাখলে গতি বাড়বে, BRAKE ধরে রাখলে গতি কমবে। CAM চাপলে পেছনের ও Cockpit ভিউ বদলাবে।</p><p>গেমের কয়েন শুধু এই ডিভাইসে বিনোদনমূলক খেলার জন্য সংরক্ষিত। নগদে তোলা যাবে না।</p>';
+ content.querySelectorAll('[data-car]').forEach(b=>b.onclick=()=>{let i=+b.dataset.car;if(!ownedCars.includes(i)){if(money<carPrices[i])return alert('পর্যাপ্ত ভার্চুয়াল টাকা নেই।');money-=carPrices[i];ownedCars.push(i)}selectedCar=i;scene.remove(player);player=makeCar(carColors[i]);player.position.set(lane,0,5);scene.add(player);save();renderPanel()});
+ content.querySelectorAll('[data-track]').forEach(b=>b.onclick=()=>{let i=+b.dataset.track;if(!ownedTracks.includes(i)){if(money<trackPrices[i])return alert('পর্যাপ্ত ভার্চুয়াল টাকা নেই।');money-=trackPrices[i];ownedTracks.push(i)}selectedTrack=i;save();renderPanel()});
+}
+$('tabCars').onclick=()=>{mode='cars';$('tabCars').className='';$('tabTracks').className='secondary';$('tabSettings').className='secondary';renderPanel()};
+$('tabTracks').onclick=()=>{mode='tracks';$('tabCars').className='secondary';$('tabTracks').className='';$('tabSettings').className='secondary';renderPanel()};
+$('tabSettings').onclick=()=>{mode='settings';$('tabCars').className='secondary';$('tabTracks').className='secondary';$('tabSettings').className='';renderPanel()};
+function reset(){score=0;coinsCollected=0;speed=42;lane=0;player.position.x=0;traffic.forEach(o=>scene.remove(o));coins.forEach(o=>scene.remove(o));traffic.length=0;coins.length=0;spawnT=0;coinT=0;hud()}
+function start(){reset();running=true;panel.classList.add('hidden');last=performance.now()}
+$('start').onclick=start;$('resume').onclick=()=>{running=true;panel.classList.add('hidden');last=performance.now()};
+function finish(){running=false;money+=Math.floor(score/100)+coinsCollected*5;save();panel.classList.remove('hidden');$('panelContent').innerHTML=`<h2>রেস শেষ!</h2><p>স্কোর: ${Math.floor(score)} · সংগৃহীত কয়েন: ${coinsCollected}</p><p>রিওয়ার্ড: ৳${Math.floor(score/100)+coinsCollected*5} ভার্চুয়াল টাকা</p>`;$('start').textContent='আবার রেস';$('status').textContent='ভালো খেলেছেন! আবার রেস শুরু করুন।'}
+let coinsCollected=0;
+function hold(id,fn){const e=$(id);e.addEventListener('pointerdown',ev=>{ev.preventDefault();e.setPointerCapture?.(ev.pointerId);fn(true)});['pointerup','pointercancel','lostpointercapture'].forEach(n=>e.addEventListener(n,()=>fn(false)))}
+hold('left',v=>{if(v)lane=Math.max(-4.6,lane-4.6)});hold('right',v=>{if(v)lane=Math.min(4.6,lane+4.6)});hold('boost',v=>boost=v);hold('brake',v=>braking=v);
+$('cam').onclick=()=>{camMode=(camMode+1)%2;$('cam').textContent=camMode?'COCKPIT':'CAM'};
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')lane=Math.max(-4.6,lane-4.6);if(e.key==='ArrowRight'||e.key==='d')lane=Math.min(4.6,lane+4.6);if(e.key==='ArrowUp'||e.key===' ')boost=true;if(e.key==='ArrowDown')braking=true});
+addEventListener('keyup',e=>{if(e.key==='ArrowUp'||e.key===' ')boost=false;if(e.key==='ArrowDown')braking=false});
+function animate(t){requestAnimationFrame(animate);let dt=Math.min((t-last)/1000,.04);last=t;
+ if(running){let target=boost?112:braking?24:65;speed+=(target-speed)*dt*1.7;score+=speed*dt*.42;player.position.x+=(lane-player.position.x)*dt*8;player.rotation.z=(lane-player.position.x)*-.04;
+ dashes.forEach(o=>{o.position.z+=speed*dt*.72;if(o.position.z>23)o.position.z-=242});
+ buildings.forEach(o=>{o.position.z+=speed*dt*.72;if(o.position.z>23)o.position.z-=242});
+ spawnT+=dt;coinT+=dt;if(spawnT>1.25){spawnTraffic();spawnT=0}if(coinT>1.7){spawnCoin();coinT=0}
+ for(let i=traffic.length-1;i>=0;i--){let o=traffic[i];o.position.z+=speed*dt*.7;if(o.position.z>15){scene.remove(o);traffic.splice(i,1)}else if(Math.abs(o.position.z-player.position.z)<2.6&&Math.abs(o.position.x-player.position.x)<1.5){finish();break}}
+ for(let i=coins.length-1;i>=0;i--){let o=coins[i];o.position.z+=speed*dt*.7;o.rotation.y+=dt*2;if(o.position.z>15){scene.remove(o);coins.splice(i,1)}else if(Math.abs(o.position.z-player.position.z)<2&&Math.abs(o.position.x-player.position.x)<1.6){coinsCollected++;scene.remove(o);coins.splice(i,1)}}
+ if(camMode===0){camera.position.lerp(new THREE.Vector3(player.position.x*.22,6.3,12),dt*3);camera.lookAt(player.position.x*.2,1,-8)}else{camera.position.lerp(new THREE.Vector3(player.position.x,2.05,3.5),dt*4);camera.lookAt(player.position.x,1.5,-20)}
+ hud();
+ }else{camera.lookAt(0,1,-8)}
+ renderer.render(scene,camera)}
+requestAnimationFrame(animate);renderPanel();hud();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))});
+})();
 </script>
 </body></html>
